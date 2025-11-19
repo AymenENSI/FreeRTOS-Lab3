@@ -1,3 +1,59 @@
+# Description du travail — Lab 3 : FreeRTOS (Sémaphores et Interruptions)
+
+Ce dépôt contient l'implémentation du Lab 3 portant sur l'utilisation des sémaphores et la gestion des interruptions avec FreeRTOS sur une carte ESP32.
+
+**Objectif du travail** : démontrer et expérimenter les mécanismes de synchronisation (sémaphores binaires) et la communication pilotée par interruption entre tâches temps réel, en observant le comportement à l'aide de LEDs physiques et de la console série.
+
+**Travail effectué (résumé)**
+- Implémentation de tâches périodiques (ex : `taskA`, `taskB`) avec simulation de charge (`busyWork()`).
+- Ajout d'une tâche de contrôle (`taskACtrl`) qui libère `taskA` via un *binary semaphore* pour observer les instants de démarrage.
+- Configuration d'une interruption externe (bouton utilisateur) qui bascule le système entre deux modes d'exécution en toute sécurité.
+- Visualisation via LEDs : chaque tâche allume une LED pendant son exécution pour faciliter l'observation temporelle.
+- Rédaction de `lab3_answers.md` pour répondre aux questions théoriques du laboratoire.
+
+**Comportement attendu**
+- Mode 1 (par défaut) : `taskACtrl` libère `taskA`; `taskA` et `taskB` s'exécutent périodiquement. LEDs indiquent l'exécution pendant `busyWork()`.
+- Mode 2 : un seul tâche périodique `taskC` tourne (période et exécution différentes). Le passage de mode attend la fin des sections critiques pour éviter d'interrompre des opérations en cours.
+
+Structure du dépôt
+- `main/` : code source principal (`main.c`, `main.h`).
+- `CMakeLists.txt` : configuration de build CMake/ESP-IDF.
+- `lab3_answers.md` : réponses aux questions de conception (livrable théorique).
+- `img/` : images et schémas (ex : `lab3_schematic.png`).
+
+Matériel requis
+- Carte ESP32 DevKit (ou équivalent) avec LED embarquée.
+- 2–3 LEDs externes + résistances (≈330 Ω), breadboard, câbles.
+
+Comment compiler et flasher (exemples, PowerShell sous Windows)
+1) Ouvrir un terminal PowerShell configuré pour ESP-IDF (ou utiliser l'ESP-IDF Command Prompt).
+2) Positionnez-vous à la racine du dépôt et exécutez :
+
+```powershell
+idf.py set-target esp32
+idf.py build
+idf.py -p COM3 flash monitor
+```
+
+Remplacez `COM3` par le port série approprié sur votre machine.
+
+Tests & vérifications rapides
+- Sur la console série : vérifier l'initialisation des tâches et les messages d'état.
+- Vérifier physiquement que les LEDs s'allument pendant les périodes d'exécution attendues.
+- Appuyer sur le bouton utilisateur pour basculer entre les modes et observer le comportement sécurisé de transition.
+
+Fichiers importants
+- `main/main.c` — logique des tâches, sémaphores, ISR et gestion des modes.
+- `main/main.h` — prototypes et définitions partagées.
+- `lab3_answers.md` — réponses aux questions et explications de conception.
+
+Contact / Auteurs
+- Groupe : `sle_group03` (ou adaptez selon votre équipe).
+
+Si vous voulez, je peux :
+- exécuter un contrôle orthographique / reformulation supplémentaire du `README.md`,
+- créer un petit guide pas-à-pas pour le montage matériel avec repères GPIO, ou
+- vérifier que les instructions de build correspondent précisément à l'environnement Windows/ESP-IDF que vous utilisez.
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/bFbHPbTe)
 # Lab 3: FreeRTOS (Semaphores and Interrupts) on ESP32
 
